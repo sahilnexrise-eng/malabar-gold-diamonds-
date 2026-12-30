@@ -1,0 +1,6 @@
+{
+  "name": "Malabar Gold & Diamonds",
+  "description": "Luxury gold, diamond, and bridal jewellery storefront for Malabar Gold & Diamonds, Saraidhela, Dhanbad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

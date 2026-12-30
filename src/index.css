@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-maroon-950: #28060D;
+  --color-maroon-900: #3B0A14;
+  --color-maroon-800: #4A0E1B;
+  --color-maroon-700: #631727;
+  --color-maroon-600: #7B2235;
+
+  --color-gold-300: #FAECC6;
+  --color-gold-400: #F6E2A8;
+  --color-gold-500: #D8B464;
+  --color-gold-600: #CCA44F;
+  --color-gold-700: #B8913D;
+
+  --color-ivory: #FAF7F2;
+  --color-cream: #F4EFE6;
+  --color-parchment: #EBE3D5;
+  --color-ink: #1C1513;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 2px;
+  }
+}
+
+/* =========================================================
+   LIVE THEME CUSTOMIZER SCOPING (.storefront-root)
+   Changes from Admin Panel immediately update the entire
+   storefront while keeping the Admin Panel UI crisp.
+   ========================================================= */
+.storefront-root {
+  font-family: var(--site-font-body, var(--font-sans));
+  background-color: var(--site-bg, #ffffff);
+  color: var(--site-ink, #1C1513);
+}
+
+.storefront-root .font-display,
+.storefront-root h1,
+.storefront-root h2,
+.storefront-root h3,
+.storefront-root h4 {
+  font-family: var(--site-font-display, var(--font-display));
+}
+
+.storefront-root h1 {
+  letter-spacing: var(--site-heading-tracking, 0.02em);
+  font-size: calc(clamp(2.65rem, 4.7vw, 4.25rem) * var(--site-heading-scale, 1));
+}
+
+.storefront-root section h2 {
+  letter-spacing: var(--site-heading-tracking, 0.01em);
+}
+
+/* Colours mapped dynamically to CSS variables */
+.storefront-root .bg-\[\#3B0A14\],
+.storefront-root .bg-\[\#4A0E1B\] {
+  background-color: var(--site-primary, #3B0A14);
+}
+.storefront-root .hover\:bg-\[\#4A0E1B\]:hover {
+  background-color: var(--site-primary-dark, #28060D);
+}
+.storefront-root .bg-\[\#28060D\],
+.storefront-root .bg-\[\#2E070F\],
+.storefront-root .bg-\[\#2E070F\]\/97 {
+  background-color: var(--site-primary-dark, #28060D);
+}
+.storefront-root .text-\[\#3B0A14\] {
+  color: var(--site-primary, #3B0A14);
+}
+.storefront-root .border-\[\#3B0A14\] {
+  border-color: var(--site-primary, #3B0A14);
+}
+
+.storefront-root .bg-\[\#D8B464\],
+.storefront-root .bg-\[\#C5A059\] {
+  background-color: var(--site-accent, #D8B464);
+}
+.storefront-root .hover\:bg-\[\#F6E2A8\]:hover {
+  background-color: var(--site-accent-light, #F6E2A8);
+}
+.storefront-root .text-\[\#F6E2A8\],
+.storefront-root .text-\[\#FAECC6\],
+.storefront-root .text-\[\#EED28C\] {
+  color: var(--site-accent-light, #F6E2A8);
+}
+.storefront-root .hover\:text-\[\#FAECC6\]:hover,
+.storefront-root .hover\:text-\[\#F6E2A8\]:hover {
+  color: var(--site-accent-light, #F6E2A8);
+}
+.storefront-root .text-\[\#B8913D\],
+.storefront-root .text-\[\#CCA44F\] {
+  color: var(--site-accent-text, #B8913D);
+}
+.storefront-root .hover\:text-\[\#B8913D\]:hover,
+.storefront-root .group:hover .group-hover\:text-\[\#B8913D\] {
+  color: var(--site-accent-text, #B8913D);
+}
+.storefront-root .border-\[\#C5A059\],
+.storefront-root .border-\[\#D8B464\],
+.storefront-root .group:hover .group-hover\:border-\[\#C5A059\],
+.storefront-root .hover\:border-\[\#C5A059\]:hover {
+  border-color: var(--site-accent, #D8B464);
+}
+.storefront-root .bg-\[\#FAF7F2\] {
+  background-color: var(--site-surface, #FAF7F2);
+}
+.storefront-root .bg-white {
+  background-color: var(--site-bg, #FFFFFF);
+}
+.storefront-root .text-\[\#1C1513\] {
+  color: var(--site-ink, #1C1513);
+}
+
+/* Dynamic Border Radius on buttons, cards & media frames */
+.storefront-root .site-card,
+.storefront-root .site-btn,
+.storefront-root .site-media {
+  border-radius: var(--site-radius, 0px);
+}
+
+/* Dynamic Card Surface Styles */
+.storefront-root[data-card-style="bordered"] .site-card {
+  border: 1px solid #EAE0D2;
+  box-shadow: none;
+}
+.storefront-root[data-card-style="elevated"] .site-card {
+  border: 1px solid transparent;
+  box-shadow: 0 12px 32px rgba(28, 21, 19, 0.08);
+}
+.storefront-root[data-card-style="minimal"] .site-card {
+  border: 1px solid transparent;
+  box-shadow: none;
+  background-color: transparent;
+}
+
+/* Dynamic Button Style for Primary CTAs */
+.storefront-root[data-button-style="outline"] .site-btn-primary {
+  background-color: transparent !important;
+  border: 1.5px solid var(--site-accent-light, #F6E2A8) !important;
+  color: var(--site-accent-light, #F6E2A8) !important;
+}
+.storefront-root[data-button-style="outline"] .site-btn-primary:hover {
+  background-color: var(--site-accent, #D8B464) !important;
+  color: var(--site-primary-dark, #28060D) !important;
+}
+
+/* Subtle custom theme hero scrim */
+.storefront-hero-scrim {
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--site-primary-dark, #28060D) calc(var(--site-hero-opacity, 0.92) * 100%), transparent) 0%,
+    color-mix(in srgb, var(--site-primary, #3B0A14) calc(var(--site-hero-opacity, 0.92) * 78%), transparent) 52%,
+    color-mix(in srgb, var(--site-primary-dark, #28060D) 22%, transparent) 100%
+  );
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gold-divider {
+  background: linear-gradient(90deg, transparent 0%, var(--site-accent, #D8B464) 50%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
